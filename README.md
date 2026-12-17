@@ -2,6 +2,10 @@
 
 Aplicativo web que transforma uma planilha de vendas (CSV ou Excel) em um relatório claro para o dono de um pequeno comércio: o que mais vende, o que mais rende, em que dia se vende mais e como os clientes pagam, com frases de recomendação em português.
 
+**🔗 Demonstração online: https://gerador-relatorio-vendas.onrender.com/?exemplo=vendas_loja_roupas.csv**
+
+_(plano gratuito: se ninguém acessou há um tempo, o primeiro carregamento pode levar cerca de 1 minuto)_
+
 > Projeto de estudo criado passo a passo, do zero, com dados fictícios (uma padaria e uma loja de roupas).
 
 ![Tela do aplicativo mostrando indicadores, ranking de produtos, dias da semana e formas de pagamento](docs/tela.png)
@@ -70,6 +74,5 @@ passos-de-estudo/ os scripts de cada etapa da construção (do mais simples ao c
 
 ## Próximos passos
 
-- Colocar online (hospedagem).
 - Filtro por período e comparação entre meses.
 - Detectar produtos com queda de vendas.
