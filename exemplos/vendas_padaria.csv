@@ -1,0 +1,46 @@
+﻿data,produto,quantidade,preco_unitario,pagamento
+2026-11-01,Coxinha,3,6.00,Pix
+2026-11-01,Suco,2,7.00,Pix
+2026-11-02,Brigadeiro,4,3.00,Dinheiro
+2026-11-02,Pão francês,10,0.80,Cartão
+2026-11-03,Bolo de cenoura,2,18.00,Cartão
+2026-11-03,Brigadeiro,8,3.00,Dinheiro
+2026-11-03,Coxinha,4,6.00,Dinheiro
+2026-11-05,Bolo de cenoura,3,18.00,Pix
+2026-11-05,Café,3,4.50,Cartão
+2026-11-05,Pão francês,3,0.80,Dinheiro
+2026-11-06,Brigadeiro,11,3.00,Dinheiro
+2026-11-06,Coxinha,1,6.00,Pix
+2026-11-07,Coxinha,1,6.00,Pix
+2026-11-08,Brigadeiro,2,3.00,Cartão
+2026-11-08,Café,4,4.50,Dinheiro
+2026-11-08,Coxinha,1,6.00,Dinheiro
+2026-11-09,Brigadeiro,3,3.00,Pix
+2026-11-10,Brigadeiro,3,3.00,Pix
+2026-11-10,Café,4,4.50,Cartão
+2026-11-10,Coxinha,3,6.00,Dinheiro
+2026-11-10,Suco,4,7.00,Cartão
+2026-11-13,Bolo de cenoura,2,18.00,Pix
+2026-11-13,Café,2,4.50,Cartão
+2026-11-14,Pão francês,3,0.80,Cartão
+2026-11-14,Pão francês,9,0.80,Dinheiro
+2026-11-15,Coxinha,3,6.00,Cartão
+2026-11-15,Suco,1,7.00,Cartão
+2026-11-17,Pão francês,2,0.80,Pix
+2026-11-18,Café,1,4.50,Cartão
+2026-11-19,Bolo de cenoura,1,18.00,Pix
+2026-11-19,Pão francês,6,0.80,Dinheiro
+2026-11-19,Suco,1,7.00,Cartão
+2026-11-20,Café,2,4.50,Dinheiro
+2026-11-20,Café,3,4.50,Pix
+2026-11-21,Brigadeiro,10,3.00,Cartão
+2026-11-21,Brigadeiro,10,3.00,Dinheiro
+2026-11-22,Bolo de cenoura,4,18.00,Cartão
+2026-11-22,Coxinha,1,6.00,Dinheiro
+2026-11-23,Café,4,4.50,Cartão
+2026-11-23,Coxinha,3,6.00,Pix
+2026-11-24,Pão francês,1,0.80,Cartão
+2026-11-26,Brigadeiro,10,3.00,Pix
+2026-11-27,Pão francês,2,0.80,Cartão
+2026-11-29,Café,4,4.50,Pix
+2026-11-29,Coxinha,3,6.00,Dinheiro

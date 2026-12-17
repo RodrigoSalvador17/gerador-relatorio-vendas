@@ -1,0 +1,7 @@
+__pycache__/
+*.log
+relatorio_*.xlsx
+relatorio_*.csv
+.env
+.venv/
+projeto.md

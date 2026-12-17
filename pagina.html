@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de Relatório de Vendas</title>
+  <style>
+    :root {
+      --fundo: #f3f5f9; --cartao: #ffffff; --texto: #1f2937; --suave: #6b7280; --borda: #e5e7eb;
+      --cor: #2f5d8a; --cor-escura: #1e3d5c; --barra: #4f86c6; --ok: #1b7a3a; --erro: #b3261e; --aviso: #8a5a00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --fundo: #11161d; --cartao: #1a212b; --texto: #e5e9f0; --suave: #9aa5b5; --borda: #2b3542;
+              --cor: #5b94cf; --cor-escura: #3f78b3; --barra: #5b94cf; --ok: #5fcf85; --erro: #ff8a80; --aviso: #f0b64d; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+           background: var(--fundo); color: var(--texto); line-height: 1.5; }
+    header { background: linear-gradient(135deg, #1e3d5c, #2f5d8a); color: #fff; padding: 36px 20px 64px; text-align: center; }
+    header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    header p { margin: 0; opacity: .9; }
+    main { max-width: 920px; margin: -40px auto 40px; padding: 0 16px; }
+    .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 22px;
+              margin-bottom: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    .envio { display: block; text-align: center; border: 2px dashed var(--borda); border-radius: 12px; padding: 30px 16px; cursor: pointer; transition: .15s; }
+    .envio:hover, .envio.arrastando { border-color: var(--cor); background: rgba(79,134,198,.08); }
+    .envio strong { color: var(--cor); }
+    .envio small { display: block; color: var(--suave); margin-top: 4px; }
+    .linha-botoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+    button { font: inherit; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; background: var(--cor); color: #fff; }
+    button:hover { background: var(--cor-escura); }
+    button.secundario { background: transparent; color: var(--cor); border: 1px solid var(--cor); }
+    button.secundario:hover { background: rgba(79,134,198,.12); }
+    .alternador button { border-radius: 0; padding: 6px 14px; }
+    .alternador button:first-child { border-radius: 8px 0 0 8px; }
+    .alternador button:last-child { border-radius: 0 8px 8px 0; }
+    .alternador button:not(.ativo) { background: transparent; color: var(--cor); border: 1px solid var(--cor); }
+    .mensagem { margin-top: 14px; text-align: center; }
+    .mensagem.erro { color: var(--erro); }
+    .mensagem.aviso { color: var(--aviso); }
+    .indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .indicador { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px; }
+    .indicador span { display: block; color: var(--suave); font-size: .82rem; }
+    .indicador strong { font-size: 1.35rem; }
+    .cabeca { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .cabeca h2 { margin: 0; }
+    .barra-linha { display: grid; grid-template-columns: minmax(90px, 190px) 1fr auto; gap: 10px; align-items: center; margin: 7px 0; font-size: .92rem; }
+    .barra-linha .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .trilho { background: var(--borda); border-radius: 6px; height: 14px; overflow: hidden; }
+    .preenchimento { background: var(--barra); height: 100%; border-radius: 6px; transition: width .4s; }
+    .valor { color: var(--suave); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .colunas { display: flex; align-items: flex-end; gap: 8px; height: 190px; padding-top: 8px; }
+    .coluna { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: .78rem; }
+    .coluna .pilar { width: 100%; max-width: 54px; background: var(--barra); border-radius: 6px 6px 0 0; min-height: 2px; }
+    .coluna .rotulo { color: var(--suave); margin-top: 6px; }
+    .coluna .topo { color: var(--suave); font-size: .72rem; margin-bottom: 3px; white-space: nowrap; }
+    ul.insights { margin: 0; padding-left: 20px; } ul.insights li { margin-bottom: 8px; }
+    .acoes { text-align: center; }
+    .oculto { display: none; }
+    footer { text-align: center; color: var(--suave); font-size: .85rem; padding: 0 16px 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Gerador de Relatório de Vendas</h1>
+    <p>Envie sua planilha e descubra o que mais vende, o que mais rende e quando vender mais.</p>
+  </header>
+
+  <main>
+    <section class="cartao">
+      <label class="envio" id="envio" for="arquivo">
+        <strong>Clique para escolher</strong> ou arraste sua planilha aqui
+        <small>CSV ou Excel (.xlsx) · precisa ter colunas de produto, quantidade e preço · até 5 MB</small>
+      </label>
+      <input type="file" id="arquivo" accept=".csv,.txt,.xlsx" class="oculto">
+      <div class="linha-botoes">
+        <button class="secundario" data-exemplo="vendas_padaria.csv">Testar com exemplo: padaria</button>
+        <button class="secundario" data-exemplo="vendas_loja_roupas.csv">Testar com exemplo: loja de roupas</button>
+      </div>
+      <div class="mensagem" id="mensagem" role="status"></div>
+    </section>
+
+    <div id="resultado" class="oculto">
+      <div class="indicadores" id="indicadores"></div>
+
+      <section class="cartao">
+        <div class="cabeca">
+          <h2>Ranking de produtos</h2>
+          <div class="alternador" id="alternador">
+            <button class="ativo" data-modo="faturamento">Por R$</button><button data-modo="unidades">Por unidades</button>
+          </div>
+        </div>
+        <div id="ranking"></div>
+      </section>
+
+      <section class="cartao" id="cartao-dias">
+        <h2>Média de faturamento por dia da semana</h2>
+        <div class="colunas" id="dias"></div>
+      </section>
+
+      <section class="cartao" id="cartao-pagamento">
+        <h2>Formas de pagamento</h2>
+        <div id="pagamentos"></div>
+      </section>
+
+      <section class="cartao">
+        <h2>O que isso significa</h2>
+        <ul class="insights" id="insights"></ul>
+      </section>
+
+      <div class="acoes"><button id="baixar">⬇ Baixar relatório em Excel</button></div>
+    </div>
+  </main>
+
+  <footer>Seus dados são processados no seu computador (localhost) e não ficam salvos.</footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const reais = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const inteiro = (n) => Math.round(n).toLocaleString("pt-BR");
+    const percentual = (n) => (n * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+    const dataBR = (iso) => iso.split("-").reverse().join("/");
+
+    let arquivo = null;   // { nome, bytes }
+    let analise = null;
+
+    // Cria elementos com textContent (nunca innerHTML): nomes vindos da planilha não podem injetar código.
+    function el(tag, classe, texto) {
+      const e = document.createElement(tag);
+      if (classe) e.className = classe;
+      if (texto !== undefined) e.textContent = texto;
+      return e;
+    }
+
+    function mensagem(texto, tipo = "") {
+      $("mensagem").className = "mensagem " + tipo;
+      $("mensagem").textContent = texto;
+    }
+
+    async function enviar(nome, bytes) {
+      arquivo = { nome, bytes };
+      mensagem("Analisando...");
+      const resposta = await fetch("/analisar?nome=" + encodeURIComponent(nome), { method: "POST", body: bytes });
+      const dados = await resposta.json();
+      if (!resposta.ok) {
+        $("resultado").classList.add("oculto");
+        return mensagem(dados.erro || "Não consegui analisar essa planilha.", "erro");
+      }
+      analise = dados;
+      mostrar();
+      mensagem(dados.avisos.join(" "), dados.avisos.length ? "aviso" : "");
+    }
+
+    async function lerArquivo(file) {
+      if (file) await enviar(file.name, await file.arrayBuffer());
+    }
+
+    function mostrar() {
+      const r = analise.resumo;
+      const periodo = r.inicio ? `${dataBR(r.inicio)} a ${dataBR(r.fim)}` : "sem datas";
+      $("indicadores").replaceChildren(...[
+        ["Faturamento", reais(r.faturamento)], ["Unidades vendidas", inteiro(r.unidades)],
+        ["Vendas", inteiro(r.vendas)], ["Ticket médio", reais(r.ticket_medio)], ["Período", periodo],
+      ].map(([rotulo, valor]) => {
+        const c = el("div", "indicador"); c.append(el("span", "", rotulo), el("strong", "", valor)); return c;
+      }));
+
+      desenharRanking("faturamento");
+      desenharDias();
+      desenharPagamentos();
+      $("insights").replaceChildren(...analise.insights.map((f) => el("li", "", f)));
+      $("resultado").classList.remove("oculto");
+    }
+
+    function barras(itens, nomeDe, valorDe, textoDe) {
+      const maior = Math.max(...itens.map(valorDe), 1);
+      return itens.map((item) => {
+        const linha = el("div", "barra-linha");
+        const trilho = el("div", "trilho"), cheio = el("div", "preenchimento");
+        cheio.style.width = (valorDe(item) / maior) * 100 + "%";
+        trilho.append(cheio);
+        const nome = el("div", "nome", nomeDe(item)); nome.title = nomeDe(item);
+        linha.append(nome, trilho, el("div", "valor", textoDe(item)));
+        return linha;
+      });
+    }
+
+    function desenharRanking(modo) {
+      document.querySelectorAll("#alternador button").forEach((b) => b.classList.toggle("ativo", b.dataset.modo === modo));
+      const ordenados = [...analise.produtos].sort((a, b) => b[modo] - a[modo]);
+      $("ranking").replaceChildren(...barras(
+        ordenados, (p) => p.produto, (p) => p[modo],
+        (p) => modo === "faturamento" ? `${reais(p.faturamento)} · ${percentual(p.participacao)}` : `${inteiro(p.unidades)} un.`,
+      ));
+    }
+
+    function desenharDias() {
+      const dias = analise.dias_semana;
+      $("cartao-dias").classList.toggle("oculto", dias.length === 0);
+      const maior = Math.max(...dias.map((d) => d.media_por_dia || 0), 1);
+      $("dias").replaceChildren(...dias.map((d) => {
+        const col = el("div", "coluna");
+        const pilar = el("div", "pilar");
+        pilar.style.height = ((d.media_por_dia || 0) / maior) * 78 + "%";
+        col.append(el("div", "topo", d.media_por_dia ? reais(d.media_por_dia) : "–"), pilar, el("div", "rotulo", d.dia.slice(0, 3)));
+        return col;
+      }));
+    }
+
+    function desenharPagamentos() {
+      const formas = analise.pagamentos;
+      $("cartao-pagamento").classList.toggle("oculto", formas.length === 0);
+      $("pagamentos").replaceChildren(...barras(
+        formas, (p) => p.forma, (p) => p.faturamento, (p) => `${reais(p.faturamento)} · ${percentual(p.participacao)}`,
+      ));
+    }
+
+    $("arquivo").addEventListener("change", (e) => lerArquivo(e.target.files[0]));
+    $("alternador").addEventListener("click", (e) => e.target.dataset.modo && desenharRanking(e.target.dataset.modo));
+    document.querySelectorAll("[data-exemplo]").forEach((b) => b.addEventListener("click", async () => {
+      const nome = b.dataset.exemplo;
+      const bytes = await (await fetch("/exemplos/" + nome)).arrayBuffer();
+      enviar(nome, bytes);
+    }));
+
+    const envio = $("envio");
+    ["dragenter", "dragover"].forEach((t) => envio.addEventListener(t, (e) => { e.preventDefault(); envio.classList.add("arrastando"); }));
+    ["dragleave", "drop"].forEach((t) => envio.addEventListener(t, (e) => { e.preventDefault(); envio.classList.remove("arrastando"); }));
+    envio.addEventListener("drop", (e) => lerArquivo(e.dataTransfer.files[0]));
+
+    $("baixar").addEventListener("click", async () => {
+      const resposta = await fetch("/excel?nome=" + encodeURIComponent(arquivo.nome), { method: "POST", body: arquivo.bytes });
+      if (!resposta.ok) return mensagem("Não consegui gerar o Excel.", "erro");
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(await resposta.blob());
+      link.download = "relatorio_" + arquivo.nome.replace(/\.[^.]+$/, "") + ".xlsx";
+      link.click();
+    });
+  </script>
+</body>
+</html>
