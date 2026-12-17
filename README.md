@@ -41,6 +41,10 @@ python relatorio.py exemplos/vendas_padaria.csv
 | data | não (liga a análise por dia da semana) | data, data da venda, dia |
 | pagamento | não (liga a análise por pagamento) | pagamento, forma de pagamento |
 
+## Hospedagem
+
+O arquivo `render.yaml` configura o deploy gratuito no [Render](https://render.com): `New +` → `Blueprint` → escolher este repositório.
+
 ## Testes
 
 ```bash

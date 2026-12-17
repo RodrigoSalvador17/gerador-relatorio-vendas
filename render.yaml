@@ -1,0 +1,11 @@
+# Configuração de hospedagem no Render (plano gratuito).
+services:
+  - type: web
+    name: gerador-relatorio-vendas
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"

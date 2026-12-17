@@ -18,7 +18,8 @@ from urllib.parse import parse_qs, urlparse
 from relatorio import PlanilhaInvalida, analisar, gerar_excel, ler_vendas
 
 PASTA = Path(__file__).parent
-HOST = os.environ.get("HOST", "127.0.0.1")
+# Em hospedagem (que define PORT) escuta em todas as interfaces; no seu computador, só em localhost.
+HOST = os.environ.get("HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
 PORTA = int(os.environ.get("PORT", "8000"))
 LIMITE_BYTES = 5 * 1024 * 1024  # 5 MB
 EXEMPLOS = {"vendas_padaria.csv", "vendas_loja_roupas.csv"}  # lista fixa: ninguém acessa outros arquivos
