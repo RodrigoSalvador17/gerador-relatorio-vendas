@@ -224,6 +224,10 @@
       enviar(nome, bytes);
     }));
 
+    // Link direto para uma demonstração: /?exemplo=vendas_padaria.csv
+    const pedido = new URLSearchParams(location.search).get("exemplo");
+    if (pedido) document.querySelector(`[data-exemplo="${CSS.escape(pedido)}"]`)?.click();
+
     const envio = $("envio");
     ["dragenter", "dragover"].forEach((t) => envio.addEventListener(t, (e) => { e.preventDefault(); envio.classList.add("arrastando"); }));
     ["dragleave", "drop"].forEach((t) => envio.addEventListener(t, (e) => { e.preventDefault(); envio.classList.remove("arrastando"); }));

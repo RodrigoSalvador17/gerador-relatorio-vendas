@@ -4,6 +4,8 @@ Aplicativo web que transforma uma planilha de vendas (CSV ou Excel) em um relat�
 
 > Projeto de estudo criado passo a passo, do zero, com dados fictícios (uma padaria e uma loja de roupas).
 
+![Tela do aplicativo mostrando indicadores, ranking de produtos, dias da semana e formas de pagamento](docs/tela.png)
+
 ## O que ele faz
 
 - **Aceita planilhas bagunçadas:** reconhece as colunas por apelidos (`Item`, `Qtd`, `Valor unitário (R$)`...), detecta `,` ou `;` como separador, entende números e datas no formato brasileiro, pula linhas inválidas e avisa quais foram.
@@ -21,7 +23,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Abra http://localhost:8000 e use um dos botões de exemplo ou envie sua planilha.
+Abra http://localhost:8000 e use um dos botões de exemplo ou envie sua planilha. (Link direto para uma demonstração: http://localhost:8000/?exemplo=vendas_padaria.csv)
 
 Pela linha de comando, sem o navegador:
 
